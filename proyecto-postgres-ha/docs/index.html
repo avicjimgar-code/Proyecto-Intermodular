@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clúster PostgreSQL de alta disponibilidad</title>
+  <meta name="description" content="Proyecto Intermodular de ASIR: clúster PostgreSQL de alta disponibilidad con Patroni, etcd, HAProxy, Prometheus y Grafana.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Proyecto Intermodular de ASIR · IES Triana · Curso 26/27</p>
+      <h1>Clúster PostgreSQL de alta disponibilidad</h1>
+      <p class="lead">Diseño e implementación de un clúster de base de datos PostgreSQL con failover automático y monitorización centralizada.</p>
+      <p class="author">Victor Manuel Jimenez Garcia · 2º ASIR</p>
+      <p class="actions">
+        <a class="btn" href="https://github.com/avicjimgar-code/Proyecto-Intermodular">Repositorio en GitHub</a>
+        <a class="btn btn-secondary" href="https://iestriana-team-gyxyw7zq.atlassian.net/jira/software/projects/KAN/boards/1">Tablero de Jira</a>
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h2>El problema</h2>
+      <p>Muchas empresas con información crítica (SaaS, comercio electrónico, finanzas) dependen de una única instancia de base de datos. Si esa máquina falla por hardware, software o mantenimiento, el servicio se detiene por completo y se generan pérdidas económicas, de reputación y de datos.</p>
+      <p>Este proyecto resuelve ese problema con un clúster que se recupera solo: si el nodo principal cae, otro nodo toma el relevo sin intervención manual y sin que la aplicación note el cambio.</p>
+    </section>
+
+    <section>
+      <h2>Objetivos principales</h2>
+      <ul>
+        <li><strong>Objetivo principal:</strong> clúster PostgreSQL de 3 nodos con conmutación por error automática en menos de 30 segundos.</li>
+        <li>Replicación en streaming entre los nodos.</li>
+        <li>HAProxy como punto de entrada único: escrituras al primario y lecturas a las réplicas.</li>
+        <li>Monitorización con Prometheus y Grafana.</li>
+        <li>Copias de seguridad automatizadas con recuperación a un punto en el tiempo (PITR).</li>
+        <li>Pruebas de fallo para validar el failover y documentar los resultados.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Funcionalidades previstas</h2>
+      <div class="grid">
+        <article class="card"><h3>Failover automático</h3><p>Una réplica pasa a primario sin intervención manual cuando cae el nodo principal.</p></article>
+        <article class="card"><h3>Acceso transparente</h3><p>HAProxy envía las escrituras al primario y las lecturas a las réplicas.</p></article>
+        <article class="card"><h3>Monitorización</h3><p>Panel de Grafana con el estado del clúster, el lag de replicación y los tiempos de failover.</p></article>
+        <article class="card"><h3>Alertas</h3><p>Avisos ante la caída de un nodo o el retraso de la replicación.</p></article>
+        <article class="card"><h3>Backups y PITR</h3><p>Copias automáticas y restauración a un instante concreto.</p></article>
+        <article class="card"><h3>Despliegue automatizado</h3><p>Todo el clúster se configura con playbooks de Ansible.</p></article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Tecnologías</h2>
+      <ul class="tags">
+        <li>Ubuntu Server 24.04</li>
+        <li>PostgreSQL</li>
+        <li>Patroni</li>
+        <li>etcd</li>
+        <li>HAProxy</li>
+        <li>Prometheus</li>
+        <li>Grafana</li>
+        <li>Alertmanager</li>
+        <li>pgBackRest</li>
+        <li>Ansible</li>
+        <li>Bash</li>
+        <li>VirtualBox</li>
+        <li>Jira</li>
+        <li>GitHub</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Arquitectura</h2>
+      <p>Cuatro máquinas virtuales en una red interna: tres nodos de base de datos (PostgreSQL, Patroni y etcd) y una máquina con HAProxy, monitorización y repositorio de backup.</p>
+      <figure>
+        <img src="diagramas/arquitectura.png" alt="Diagrama de arquitectura del clúster: tres nodos PostgreSQL con Patroni y etcd, y una máquina con HAProxy, Prometheus, Grafana, Alertmanager y repositorio de backup en la red 192.168.56.0/24">
+        <figcaption>Diagrama de arquitectura. <a href="https://github.com/avicjimgar-code/Proyecto-Intermodular/blob/main/docs/arquitectura.md">Ver plan de IPs y tabla de componentes</a> · <a href="diagramas/arquitectura.drawio">archivo editable</a></figcaption>
+      </figure>
+      <h3>Prototipo del panel de monitorización</h3>
+      <figure>
+        <img src="prototipos/dashboard-grafana.png" alt="Prototipo del dashboard de Grafana con el estado del clúster, la replicación, el rendimiento y el failover">
+        <figcaption>Prototipo del dashboard de Grafana.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Estado actual del proyecto</h2>
+      <p class="status"><strong>Fase 2: Diseño.</strong> Planificación, tablero de Jira, diagramas y prototipos completados. Siguiente fase: despliegue de las máquinas virtuales y del clúster.</p>
+      <ol class="phases">
+        <li class="done">1. Planificación y Análisis</li>
+        <li class="current">2. Diseño</li>
+        <li>3. Despliegue</li>
+        <li>4. Pruebas de Alta Disponibilidad</li>
+        <li>5. Monitorización y Backup</li>
+        <li>6. Documentación y Defensa</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Enlaces</h2>
+      <ul>
+        <li><a href="https://github.com/avicjimgar-code/Proyecto-Intermodular">Repositorio de GitHub</a></li>
+        <li><a href="https://iestriana-team-gyxyw7zq.atlassian.net/jira/software/projects/KAN/boards/1">Tablero Kanban en Jira</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">Proyecto Intermodular de ASIR · IES Triana · Curso 26/27</div>
+  </footer>
+</body>
+</html>
