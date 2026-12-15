@@ -99,5 +99,5 @@ El proyecto se divide en 6 fases y 24 tareas (unas 122 horas), planificadas del 
 ## Enlaces
 
 - Tablero de Jira: <https://iestriana-team-gyxyw7zq.atlassian.net/jira/software/projects/KAN/boards/1>
-- Página web del proyecto: <ENLACE_GITHUB_PAGES>
-- Repositorio: <ENLACE_REPOSITORIO>
+- Página web del proyecto: https://avicjimgar-code.github.io/Proyecto-Intermodular/
+- Repositorio: https://github.com/avicjimgar-code/Proyecto-Intermodular
