@@ -1,0 +1,70 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="arquitectura" name="Arquitectura">
+    <mxGraphModel dx="1000" dy="740" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="740" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="&lt;b&gt;Arquitectura del clúster PostgreSQL de alta disponibilidad&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry x="200" y="10" width="600" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="client" value="&lt;b&gt;Cliente / Aplicación&lt;/b&gt;&lt;br&gt;Host · 192.168.56.1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f1fb;strokeColor=#1f4e8c;" vertex="1" parent="1">
+          <mxGeometry x="60" y="50" width="240" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="vm4" value="&lt;b&gt;mon-haproxy · Ubuntu Server 24.04 · 192.168.56.20 · 2 vCPU / 4 GB&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f7f9fc;strokeColor=#1f4e8c;verticalAlign=top;align=right;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="60" y="150" width="880" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="haproxy" value="&lt;b&gt;HAProxy&lt;/b&gt;&lt;br&gt;:5000 escritura → primario&lt;br&gt;:5001 lectura → réplicas&lt;br&gt;estadísticas :7000" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="80" y="190" width="160" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="prom" value="&lt;b&gt;Prometheus&lt;/b&gt;&lt;br&gt;:9090&lt;br&gt;recoge métricas (9100 y 9187)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="252" y="190" width="160" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="graf" value="&lt;b&gt;Grafana&lt;/b&gt;&lt;br&gt;:3000&lt;br&gt;dashboards del clúster" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="424" y="190" width="160" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="alert" value="&lt;b&gt;Alertmanager&lt;/b&gt;&lt;br&gt;:9093&lt;br&gt;alertas de caída y de lag" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="596" y="190" width="160" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="backup" value="&lt;b&gt;Repositorio backup&lt;/b&gt;&lt;br&gt;pgBackRest&lt;br&gt;copias + WAL (PITR)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="768" y="190" width="160" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="net" value="Red interna host-only 192.168.56.0/24 (adaptador 2 de cada VM) · adaptador 1 NAT para internet" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff3d6;strokeColor=#c98a00;fontColor=#5a3d00;" vertex="1" parent="1">
+          <mxGeometry x="60" y="330" width="880" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="n1" value="&lt;b&gt;pg-node1 · 192.168.56.11&lt;/b&gt;&lt;br&gt;Ubuntu Server 24.04 · 2 vCPU / 4 GB&lt;br&gt;&lt;b&gt;Rol inicial: Líder (primario)&lt;/b&gt;&lt;hr&gt;PostgreSQL :5432&lt;br&gt;Patroni (API REST :8008)&lt;br&gt;etcd (:2379 clientes / :2380 pares)&lt;br&gt;node_exporter :9100&lt;br&gt;postgres_exporter :9187&lt;br&gt;pgBackRest (cliente de backup)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eaf6ea;strokeColor=#2e7d32;strokeWidth=2;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="60" y="410" width="270" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="n2" value="&lt;b&gt;pg-node2 · 192.168.56.12&lt;/b&gt;&lt;br&gt;Ubuntu Server 24.04 · 2 vCPU / 4 GB&lt;br&gt;&lt;b&gt;Rol inicial: Réplica&lt;/b&gt;&lt;hr&gt;PostgreSQL :5432&lt;br&gt;Patroni (API REST :8008)&lt;br&gt;etcd (:2379 clientes / :2380 pares)&lt;br&gt;node_exporter :9100&lt;br&gt;postgres_exporter :9187&lt;br&gt;pgBackRest (cliente de backup)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef2f7;strokeColor=#1f4e8c;strokeWidth=2;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="365" y="410" width="270" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="n3" value="&lt;b&gt;pg-node3 · 192.168.56.13&lt;/b&gt;&lt;br&gt;Ubuntu Server 24.04 · 2 vCPU / 4 GB&lt;br&gt;&lt;b&gt;Rol inicial: Réplica&lt;/b&gt;&lt;hr&gt;PostgreSQL :5432&lt;br&gt;Patroni (API REST :8008)&lt;br&gt;etcd (:2379 clientes / :2380 pares)&lt;br&gt;node_exporter :9100&lt;br&gt;postgres_exporter :9187&lt;br&gt;pgBackRest (cliente de backup)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef2f7;strokeColor=#1f4e8c;strokeWidth=2;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="670" y="410" width="270" height="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="SQL 5000 / 5001" style="endArrow=classic;html=1;" edge="1" parent="1" source="client" target="haproxy">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="5432 · health check :8008" style="endArrow=none;html=1;" edge="1" parent="1" source="vm4" target="net">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" style="endArrow=none;html=1;" edge="1" parent="1" source="net" target="n1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" style="endArrow=none;html=1;" edge="1" parent="1" source="net" target="n2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" style="endArrow=none;html=1;" edge="1" parent="1" source="net" target="n3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="streaming" style="endArrow=classic;html=1;dashed=1;strokeColor=#d9730d;fontColor=#d9730d;" edge="1" parent="1" source="n1" target="n2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="streaming" style="endArrow=classic;html=1;dashed=1;strokeColor=#d9730d;fontColor=#d9730d;" edge="1" parent="1" source="n2" target="n3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="note" value="Replicación en streaming del primario a las réplicas. etcd forma un clúster de 3 miembros (consenso y elección de líder) y Patroni gestiona el failover automático." style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="665" width="880" height="40" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
